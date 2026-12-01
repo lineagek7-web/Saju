@@ -132,9 +132,28 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .opt .best{color:#fff;grid-column:auto;font-size:11.5px}
 .opt strong{grid-row:1/3;grid-column:2;white-space:nowrap;font-size:17px}
 .best{font-size:11.5px;background:var(--ac);color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
-.pays{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.pays button{border:1px solid var(--line);background:var(--sf);border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer}
-.pays button[aria-pressed=true]{border-color:var(--ink);font-weight:700}
+.tag.sale{margin-left:5px;background:var(--ac);color:#fff}
+.opt .sale{font-size:11px;background:var(--ac);color:#fff;border-radius:99px;padding:1px 7px;margin-left:5px;vertical-align:2px;font-weight:500}
+.opt strong s{display:block;font-size:11.5px;font-weight:400;color:var(--ink2);text-align:right;text-decoration-thickness:1px}
+/* ── 카톡 1:1 오픈채팅 신청 시트 ── */
+a.btn{text-decoration:none}
+.shop{display:flex;gap:13px;align-items:center;background:var(--acf);border-radius:18px;padding:12px 13px;margin:4px 0 10px}
+.shop img{width:86px;height:104px;flex:0 0 auto;border-radius:14px;object-fit:cover;object-position:50% 16%;border:1px solid var(--line)}
+.shop .txt{min-width:0}
+.shop .eyebrow{display:inline-block;font-size:11.5px;color:var(--ac);border:1px solid var(--ac);border-radius:99px;padding:1px 8px;margin-bottom:5px}
+.shop h2{font:700 20px/1.3 'Gowun Batang',serif;margin:0 0 5px;letter-spacing:-.01em}
+.shop p{margin:0;font-size:12.8px;line-height:1.55;color:var(--ink2)}
+.steps{margin:0 0 4px;padding:0;list-style:none;font-size:13.2px;color:var(--ink2);line-height:1.55}
+.steps li{display:flex;gap:7px;align-items:flex-start;margin:3px 0}
+.steps li b{color:var(--ac);flex:0 0 auto;font-variant-numeric:tabular-nums}
+.ask{margin:10px 0 0;padding:11px 13px;border-radius:14px;background:var(--sf2);border:1px solid var(--line);font-size:13.4px;line-height:1.6;color:var(--ink)}
+.ask b{display:block;font-size:14px;margin-bottom:2px}
+.ask.done{border-color:var(--ac);background:var(--acf)}
+.ask.done b{color:var(--ac)}
+.kbPrev{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
+.kbPrev summary{font-size:13.5px;color:var(--ink2)}
+.kbPrev pre{white-space:pre-wrap;font:12.8px/1.65 'Noto Sans KR',system-ui,sans-serif;max-height:212px;overflow:auto;margin:6px 0 0}
+.direct{display:block;min-height:46px;line-height:46px;text-align:center;font-size:13.5px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
 .kakao{background:light-dark(#B2C7D9,#22303C);border-radius:18px;padding:16px;margin:8px 0 12px}
 .bub{background:var(--sf);border-radius:14px;overflow:hidden;max-width:270px}
 .bub .im{height:120px;background:var(--acf);display:grid;place-items:center;font:700 30px 'Gowun Batang',serif;color:var(--ac)}
@@ -220,7 +239,7 @@ pre{overflow-x:auto;background:var(--sf2);border-radius:12px;padding:12px;font-s
     <img class="nimg" src="assets/shaman_fortune.jpg" alt="" loading="lazy">
     <b>2027 정미년(丁未年) 신년운세</b>
     <p style="margin:6px 0 10px">새해 운은 1월 1일이 아니라 <b>2월 4일 오전 10시 46분 입춘</b>부터 바뀌어요. 총운·결혼운·직장운·월별운을 한 번에.</p>
-    <button class="btn line" data-menu="12" type="button">얼리버드 7,900원 · 12월 31일까지</button>
+    <button class="btn line" data-menu="12" type="button">오픈 특가 6,900원 · 12월 31일까지</button>
   </div>
   <div class="foot">결과는 명리학 기반 콘텐츠로 재미와 참고용이에요. 의료·법률·투자 판단의 근거가 아니에요.<br>상호 연랩 · 사업자등록번호 000-00-00000 · 통신판매업 제2026-경기고양-0000호 (예시 정보)</div>
 </section>
@@ -273,7 +292,7 @@ pre{overflow-x:auto;background:var(--sf2);border-radius:12px;padding:12px;font-s
   <div class="panel"><h3>오행 밸런스</h3><div id="rEl"></div></div>
   <h2>전체 리포트 <span style="color:var(--ink2);font-weight:400;font-size:14px">카드 5장 더</span></h2>
   <div id="rLocked"></div>
-  <p class="note">잠긴 카드의 본문은 화면 구성을 보여주는 예시 문구예요.</p>
+  <p class="note">잠긴 카드는 신청하실 때 상담사가 직접 풀어 보내드러요.</p>
   <details class="panel"><summary>사주 명식 보기</summary><div id="rMs"></div></details>
   <div class="share"><button class="btn line" id="shareBtn" type="button">카톡으로 보내기</button><button class="btn line" id="copyBtn" type="button">링크 복사</button></div>
   <p class="foot">결과는 명리학 기반 콘텐츠로 재미와 참고용이에요. 의료·법률·투자 판단의 근거가 아니에요.</p>
@@ -284,20 +303,35 @@ pre{overflow-x:auto;background:var(--sf2);border-radius:12px;padding:12px;font-s
 <div class="shade" id="shade"></div>
 <div class="sheet" id="paySheet" role="dialog" aria-modal="true" aria-labelledby="payH">
   <div class="grab"></div>
-  <h2 id="payH" style="margin:0 0 4px">전체 리포트 열기</h2>
-  <p class="note" style="margin-bottom:6px">결제 즉시 잠긴 카드가 모두 열려요.</p>
+  <div class="shop">
+    <img src="assets/shaman_front.jpg" width="760" height="950" alt="사주 연(緣) 상담소의 연(緣) 상담사" loading="lazy" decoding="async">
+    <div class="txt">
+      <span class="eyebrow">緣 · 1:1 오픈채팅 상담</span>
+      <h2 id="payH">사주 연(緣) 상담소</h2>
+      <p>신청서를 보내주시면 상담사가 명식을 직접 풀어 카톡으로 보내드려요. <b>지금은 오픈 특가</b>로 모든 리포트가 1,000원 할인 중이에요.</p>
+    </div>
+  </div>
+  <ul class="steps">
+    <li><b>1</b>원하는 리포트를 고르고</li>
+    <li><b>2</b>아래 버튼을 눌러 내 사주를 복사한 뒤</li>
+    <li><b>3</b>열린 카톡방에 붙여넣어 보내주세요</li>
+  </ul>
   <div id="opts"></div>
-  <div class="pays" id="pays"><button type="button" aria-pressed="true">토스페이</button><button type="button" aria-pressed="false">카카오페이</button><button type="button" aria-pressed="false">네이버페이</button><button type="button" aria-pressed="false">신용·체크카드</button></div>
-  <p class="note">디지털 콘텐츠 특성상 결제 후 리포트를 열람하면 청약철회(환불)가 제한돼요. 결제는 토스페이먼츠를 통해 처리돼요.</p>
-  <button class="btn" id="payGo" type="button" style="margin-top:14px"></button>
+  <a class="btn" id="payGo" href="https://open.kakao.com/o/sd79gvZi" target="_blank" rel="noopener noreferrer" style="margin-top:12px">내 사주 복사하고 카톡으로 신청하기</a>
+  <div class="ask" id="askState" role="status" hidden></div>
+  <details class="kbPrev" id="prevWrap">
+    <summary>복사될 신청 내용 미리보기</summary>
+    <pre id="payPreview"></pre>
+  </details>
+  <p class="note" style="margin-top:10px">결제와 상담 진행은 카톡방에서 안내드려요. 보내주신 정보는 상담 목적으로만 쓰고 보관하지 않아요.</p>
+  <a class="direct" href="https://open.kakao.com/o/sd79gvZi" target="_blank" rel="noopener noreferrer">카톡방이 안 열리면 여기를 누르세요</a>
   <button class="ghost" id="payClose" type="button" style="width:100%">닫기</button>
 </div>
 <div class="sheet" id="shareSheet" role="dialog" aria-modal="true" aria-labelledby="shH">
   <div class="grab"></div>
   <h2 id="shH" style="margin:0 0 4px">카톡 메시지 미리보기</h2>
-  <p class="note">실서비스에서는 Kakao.Share.sendDefault()로 이 카드를 보내요.</p>
+  <p class="note">친구에게 보내면 그 사람도 자기 생일만 넣고 20초 만에 볼 수 있어요.</p>
   <div class="kakao"><div class="bub"><div class="im">??점</div><div class="tx"><b id="kTitle"></b><span id="kDesc"></span></div><div class="bt">내 생일 넣고 결과 보기</div><div class="bt">나도 다른 사람이랑 해보기</div></div></div>
-  <details><summary>개발용 코드 보기</summary><pre id="kCode"></pre><button class="btn line" id="codeCopy" type="button">코드 복사</button></details>
   <button class="ghost" id="shareClose" type="button" style="width:100%">닫기</button>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -370,7 +404,7 @@ const sam = (a, b) => a !== b && SAM.some(g => g.includes(a) && g.includes(b));
 const gen = (a, b) => (EL.indexOf(a) + 1) % 5 === EL.indexOf(b);
 const ctl = (a, b) => (EL.indexOf(a) + 2) % 5 === EL.indexOf(b);
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
-const state = {menu:0, cat:'all', meG:'female', meCal:'solar', youG:'male', youCal:'solar', plan:1, planChosen:false, paid:false, res:null};
+const state = {menu:0, cat:'all', meG:'female', meCal:'solar', youG:'male', youCal:'solar', plan:0, planChosen:false, paid:false, res:null};
 const fmt = d => `${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nm = c => esc(c.name);
@@ -713,7 +747,7 @@ const VT = {
   marryLong:['결혼까지 자연스러운 인연','함께 준비하면 단단해지는 사이','조건을 맞춰가며 결정할 사이','확인이 더 필요한 사이'],
   marryNow:['같이 살면 편안해지는 궁합','생활 규칙만 맞추면 좋은 궁합','부딪히지만 맞춰갈 수 있는 궁합','속도 조절이 필요한 궁합']
 };
-const PLANS = [['30일 미니 궁합','카드 3장 + 100일 고비 날짜',1900],['정식 리포트','이 메뉴 카드 전체 (6~8장)',3900],['커플 1+1','두 사람 모두 열람 + 상대 성향 카드',5900],['2027 신년 올인원','총운·결혼운·직장운·월별운 12개월 · 얼리버드',7900]];
+const PLANS = [['1인 상세 리포트','이 메뉴 카드 전체 (6~8장)',2900,3900],['커플 1+1 리포트','두 사람 모두 열람 + 상대 성향 카드',4900,5900],['신년 올인원 리포트','총운·결혼운·직장운·월별운 12개월',6900,7900]];
 
 function bodyOf(c, a, b) { return typeof c[2] === 'function' ? c[2](a, b) : esc(c[2]); }
 function head3(t) { return `<h3>${t}</h3>`; }
@@ -958,30 +992,29 @@ function render() {
   $('rEl').innerHTML = `<p class="who">${esc(a.name)}</p>${elRows(a)}${b ? `<p class="who">${esc(b.name)}</p>${elRows(b)}` : ''}`;
   $('rLocked').innerHTML = M.cards.map((c, i) => `<div class="panel lock ${state.paid ? 'open' : ''}"><div class="lk"><h3 style="margin:0">${esc(c[0])}</h3><button type="button" data-unlock="${i}">이어서 열기</button></div><p class="t">${esc(typeof c[1] === 'function' ? c[1](a, b) : c[1])}</p><p class="b">${bodyOf(c, a, b)}</p></div>`).join('');
   $('rMs').innerHTML = msTable(a) + (b ? msTable(b) : '') + '<p class="note">계산 기준: 한국 표준시(KST) · 자정 경계 · 진태양시 미적용 · 과거 서머타임 반영 · manseryeok 2.0.0</p>';
-  $('payOpen').textContent = state.paid ? '결제 완료 · 리포트를 모두 열었어요' : M.pay === 'couple' ? '전체 리포트 열기 · 커플 1+1 5,900원' : M.pay === 'ny' ? '신년 올인원 열기 · 7,900원' : '전체 리포트 열기 · 3,900원';
+  $('payOpen').textContent = state.paid ? '리포트를 모두 열었어요' : M.pay === 'couple' ? '전체 리포트 열기 · 커플 1+1 4,900원' : M.pay === 'ny' ? '신년 올인원 열기 · 6,900원' : '전체 리포트 열기 · 2,900원';
   $('kTitle').textContent = M.couple ? `${a.name}님이 우리 궁합을 봤어요` : `${a.name}님의 사주 결과가 나왔어요`;
   $('kDesc').textContent = M.couple ? '결과는 반쯤 나왔어요. 당신 생일만 넣으면 둘 다 볼 수 있어요 (20초)' : '당신의 사주도 20초면 볼 수 있어요';
-  $('kCode').textContent = `Kakao.Share.sendDefault({\n  objectType: 'feed',\n  content: {\n    title: '${$('kTitle').textContent}',\n    description: '${$('kDesc').textContent}',\n    imageUrl: 'https://lineagek7-web.github.io/Saju/assets/shaman_hero.jpg',\n    link: { mobileWebUrl: 'https://yeon.example/c/AB12CD', webUrl: 'https://yeon.example/c/AB12CD' }\n  },\n  buttons: [\n    { title: '내 생일 넣고 결과 보기', link: { mobileWebUrl: 'https://yeon.example/c/AB12CD' } },\n    { title: '나도 다른 사람이랑 해보기', link: { mobileWebUrl: 'https://yeon.example/' } }\n  ]\n});`;
   renderOpts();
 }
 function renderOpts() {
   const M = MENUS[state.menu];
-  const ids = M.pay === 'couple' ? [0, 1, 2] : [1, 3];
-  const def = M.pay === 'couple' ? 2 : M.pay === 'ny' ? 3 : 1;
+  const ids = M.pay === 'couple' ? [0, 1] : [0, 2];
+  const def = M.pay === 'couple' ? 1 : M.pay === 'ny' ? 2 : 0;
   if (!state.planChosen || !ids.includes(state.plan)) state.plan = ids.includes(def) ? def : ids[0];
-  $('opts').innerHTML = ids.map(i => `<button type="button" class="opt" data-plan="${i}" aria-pressed="${i === state.plan}"><b>${PLANS[i][0]}${(M.pay === 'couple' && i === 2) || (M.pay !== 'couple' && i === 3) ? '<span class="best">가장 많이 선택</span>' : ''}</b><span>${PLANS[i][1]}</span><strong>${PLANS[i][2].toLocaleString('ko-KR')}원</strong></button>`).join('');
-  $('payGo').textContent = `${PLANS[state.plan][2].toLocaleString('ko-KR')}원 결제하기 (데모)`;
+  $('opts').innerHTML = ids.map(i => `<button type="button" class="opt" data-plan="${i}" aria-pressed="${i === state.plan}"><b>${PLANS[i][0]}${i === def ? '<span class="best">가장 많이 선택</span>' : ''}<span class="sale">오픈 특가</span></b><span>${PLANS[i][1]}</span><strong><s>${PLANS[i][3].toLocaleString('ko-KR')}원</s>${PLANS[i][2].toLocaleString('ko-KR')}원</strong></button>`).join('');
+  updatePreview();
 }
 
 /* ───────── 화면 ───────── */
-function priceLine(m) { return m.pay === 'couple' ? '커플 1+1 5,900원' : m.pay === 'ny' ? '올인원 7,900원' : '정식 3,900원'; }
+function priceLine(m) { return m.pay === 'couple' ? '커플 1+1 4,900원' : m.pay === 'ny' ? '올인원 6,900원' : '1인 상세 2,900원'; }
 function renderMenus(cat) {
   const groups = cat === 'all' ? CATS.slice(1) : CATS.filter(c => c.id === cat);
   $('menuList').innerHTML = groups.map(g => {
     const items = MENUS.map((m, i) => ({m, i})).filter(o => o.m.cat === g.id);
     if (!items.length) return '';
     const head = cat === 'all' ? `<div class="grp"><img src="${g.img}" alt="" loading="lazy" style="object-position:${posOf(g.id)}"><span>${g.label}<small> · ${items.length}개</small></span></div>` : '';
-    return head + items.map(({m, i}) => `<button type="button" class="card" data-menu="${i}"><span class="tag">${esc(m.tag)}</span><strong>${esc(m.q)}</strong><small>무료 맛보기 · ${priceLine(m)}</small></button>`).join('');
+    return head + items.map(({m, i}) => `<button type="button" class="card" data-menu="${i}"><span class="tag">${esc(m.tag)}</span><span class="tag sale">오픈 특가</span><strong>${esc(m.q)}</strong><small>무료 맛보기 · ${priceLine(m)}</small></button>`).join('');
   }).join('');
 }
 function renderCats() {
@@ -1009,18 +1042,95 @@ function toast(t) { $('toast').textContent = t; $('toast').classList.add('on'); 
 function sheet(id, on) { $(id).classList.toggle('up', on); $('shade').style.display = on ? 'block' : 'none'; }
 function closeSheets() { sheet('paySheet', false); sheet('shareSheet', false); }
 
+/* ───────── 카톡 1:1 오픈채팅 신청: 내 사주 복사 → 카톡방 이동 ───────── */
+const SEX = {female: '여', male: '남'};
+const CALNM = {solar: '양력', lunar: '음력', leap: '음력 윤달'};
+const ymd = s => { const [y, m, d] = String(s || '').split('-'); return y ? `${+y}. ${+m}. ${+d}.` : ''; };
+const won = n => `${n.toLocaleString('ko-KR')}원`;
+
+function chartLines(c) {
+  const P = ['year', 'month', 'day', 'hour'].filter(k => !(c.noTime && k === 'hour'));
+  const U = {year: '년', month: '월', day: '일', hour: '시'};
+  const miss = missEl(c);
+  return [
+    `사주 명식: ${P.map(k => c.r[k + 'String'] + U[k]).join(' ')} (${P.map(k => c.r[k + 'Hanja']).join(' ')})`,
+    `오행: ${EL.map(e => `${e} ${c.cnt[e]}`).join(' · ')}${miss.length ? ` — ${miss.join('·')} 없음` : ' — 다섯 기운 고름'}`,
+    `일간: ${c.ds}${EL_H[c.de]} — ${DESC[c.ds]}`
+  ];
+}
+function personBlock(label, c, g, cal, dateStr, timeStr, noTime) {
+  const birth = `${CALNM[cal] || '양력'} ${ymd(dateStr)}${noTime ? ' · 태어난 시간 모름' : ' ' + (timeStr || '')}`;
+  return [`■ ${label} — ${c.name} (${SEX[g] || ''}, ${birth})`, ...chartLines(c)];
+}
+function signupText() {
+  const {M, a, b, later} = state.res || {};
+  if (!M) return '';
+  const plan = PLANS[state.plan];
+  const out = [
+    '[사주 연(緣) 상담 신청]',
+    `· 질문: ${M.q} (${M.tag})`,
+    `· 상품: ${plan[0]} · ${won(plan[2])} (정가 ${won(plan[3])} · 오픈 특가)`,
+    ''
+  ];
+  out.push(...personBlock('나', a, state.meG, state.meCal, $('meDate').value, $('meTime').value, $('meNoTime').checked));
+  if (b) out.push('', ...personBlock('상대', b, state.youG, state.youCal, $('youDate').value, $('youTime').value, $('youNoTime').checked));
+  else if (M.couple && later) out.push('', '■ 상대 — 아직 입력하지 않았어요 (카톡에서 알려드릴게요)');
+  const met = $('met').value, dd = ddayFor(M);
+  if (M.met && met) out.push('', `· 처음 만난 날: ${ymd(met)}${dd ? ` (${dd})` : ''}`);
+  const sc = parseInt($('rScore').textContent, 10);
+  if (sc) out.push(`· ${M.couple && b ? '궁합' : '운세'} 점수: ${sc}점`);
+  return out.join('\n');
+}
+function updatePreview() {
+  if (!state.res) return;
+  $('payPreview').textContent = signupText();
+}
+function setAsk(kind) {
+  const el = $('askState');
+  if (!kind) { el.hidden = true; el.innerHTML = ''; el.className = 'ask'; return; }
+  el.hidden = false;
+  el.className = 'ask' + (kind === 'ok' ? ' done' : '');
+  el.innerHTML = kind === 'ok'
+    ? '<b>내 사주 정보가 복사됐어요!</b>열린 카톡방에 붙여넣기만 해주세요.'
+    : '<b>복사가 막혀 있어요</b>아래 「복사될 신청 내용」을 길게 눌러 복사한 뒤 카톡방에 붙여넣어 주세요.';
+}
+function copyText(t) {
+  return new Promise(res => {
+    const fallback = () => {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = t; ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, t.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        res(!!ok);
+      } catch (e) { res(false); }
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(() => res(true), fallback);
+    else fallback();
+  });
+}
+function openSignup() {
+  updatePreview();
+  setAsk(null);
+  $('prevWrap').open = false;
+  sheet('paySheet', true);
+}
+
 /* 초기화 */
 renderCats();
 renderMenus(state.cat);
 $('loadFig').innerHTML = figure(deco({name:'나', ds:'갑', de:'목'}), deco({name:'상대', ds:'기', de:'토'}), 70);
 
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-menu],[data-plan],[data-unlock],[data-cat],.seg button,.pays button');
+  const t = e.target.closest('[data-menu],[data-plan],[data-unlock],[data-cat],.seg button');
   if (!t) return;
   if (t.dataset.cat) { state.cat = t.dataset.cat; renderCats(); renderMenus(state.cat); }
   else if (t.dataset.menu) openInput(Number(t.dataset.menu));
   else if (t.dataset.plan) { state.plan = Number(t.dataset.plan); state.planChosen = true; renderOpts(); }
-  else if (t.dataset.unlock) sheet('paySheet', true);
+  else if (t.dataset.unlock) openSignup();
   else { const p = t.parentElement; [...p.children].forEach(b => b.setAttribute('aria-pressed', b === t)); if (p.dataset.k) state[p.dataset.k] = t.dataset.v;
     if (p.dataset.k === 'meCal') refreshDays('meDate'); else if (p.dataset.k === 'youCal') refreshDays('youDate'); }
 });
@@ -1040,15 +1150,21 @@ $('go-input').addEventListener('click', () => openInput(state.menu));
 $('go-result').addEventListener('click', () => { if (!state.res) compute(); show('result'); });
 $('back1').addEventListener('click', () => show('main'));
 $('back2').addEventListener('click', () => show('input'));
-$('payOpen').addEventListener('click', () => { if (!state.paid) sheet('paySheet', true); });
+$('payOpen').addEventListener('click', () => { if (!state.paid) openSignup(); });
 $('payClose').addEventListener('click', closeSheets);
 $('shareClose').addEventListener('click', closeSheets);
 $('shade').addEventListener('click', closeSheets);
-$('payGo').addEventListener('click', () => { state.paid = true; closeSheets(); render(); toast('데모 결제 완료 · 실제 결제는 일어나지 않았어요'); });
+$('payGo').addEventListener('click', () => {
+  const txt = signupText();
+  if (!txt) { toast('먼저 내 사주를 입력해 주세요'); return; }
+  copyText(txt).then(ok => {
+    if (ok) { setAsk('ok'); toast('내 사주 정보가 복사됐어요! 열린 카방에 붙여넣기만 해주세요.'); }
+    else { setAsk('fail'); $('prevWrap').open = true; toast('복사가 막혀 있어요 · 미리보기에서 직접 복사해 주세요'); }
+  });
+});
 $('shareBtn').addEventListener('click', () => sheet('shareSheet', true));
 const copy = (txt, ok) => { try { navigator.clipboard.writeText(txt).then(() => toast(ok), () => toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')); } catch (err) { toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요'); } };
 $('copyBtn').addEventListener('click', () => copy('https://lineagek7-web.github.io/Saju/', '공유 링크를 복사했어요'));
-$('codeCopy').addEventListener('click', () => copy($('kCode').textContent, '코드를 복사했어요'));
 /* ───────── 날짜·시간 입력: 큰 셀렉트 · 시진 칩 · 8자리 빠른 입력 ─────────
    네이티브 date/time 피커를 쓰지 않고, 숨긴 #meDate #youDate #met #meTime #youTime 에
    「YYYY-MM-DD」「HH:MM」 문자열을 그대로 채워 넣어 기존 계산 로직을 그대로 쓴다. */
