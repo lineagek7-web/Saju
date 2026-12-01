@@ -140,13 +140,27 @@ a.btn{text-decoration:none}
 .shop .eyebrow{display:inline-block;font-size:11.5px;color:var(--ac);border:1px solid var(--ac);border-radius:99px;padding:1px 8px;margin-bottom:5px}
 .shop h2{font:700 20px/1.3 'Gowun Batang',serif;margin:0 0 5px;letter-spacing:-.01em}
 .shop p{margin:0;font-size:12.8px;line-height:1.55;color:var(--ink2)}
-.steps{margin:0 0 4px;padding:0;list-style:none;font-size:13.2px;color:var(--ink2);line-height:1.55}
-.steps li{display:flex;gap:7px;align-items:flex-start;margin:3px 0}
-.steps li b{color:var(--ac);flex:0 0 auto;font-variant-numeric:tabular-nums}
-.ask{margin:10px 0 0;padding:11px 13px;border-radius:14px;background:var(--sf2);border:1px solid var(--line);font-size:13.4px;line-height:1.6;color:var(--ink)}
-.ask b{display:block;font-size:14px;margin-bottom:2px}
-.ask.done{border-color:var(--ac);background:var(--acf)}
-.ask.done b{color:var(--ac)}
+/* ── 카톡 복사 · 붙여넣기 2단계 안내 ── */
+.guide{display:grid;gap:8px;margin:14px 0 12px}
+.gstep{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--sf2);border:1px solid var(--line)}
+.gnum{flex:0 0 auto;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink2);color:var(--sf);font:800 12.5px/1 'Noto Sans KR',system-ui,sans-serif;margin-top:1px}
+.gtx{flex:1 1 auto}
+.gstep b{display:block;font-size:14.8px;line-height:1.45;letter-spacing:-.01em}
+.gd{display:block;font-size:12.9px;line-height:1.5;color:var(--ink2);margin-top:3px}
+.gstep.done{background:var(--acf);border-color:var(--ac)}
+.gstep.done .gnum{background:var(--ac);color:#fff}
+.gstep.done b{color:var(--ac)}
+.gstep.fail{border-color:var(--ink2);background:var(--sf2)}
+.again{display:inline-flex;align-items:center;justify-content:flex-start;margin-top:7px;min-height:36px;padding:0;border:0;border-radius:12px;background:none;color:var(--ink2);font-size:13.3px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.gstep.done .again{border:1px solid var(--ac);background:var(--sf);color:var(--ac);font-size:13.8px;font-weight:700;text-decoration:none;min-height:42px;padding:0 15px;justify-content:center}
+.again:active{transform:scale(.985)}
+.gstep.key{background:var(--ac);border-color:var(--ac)}
+.gstep.key .gnum{background:#fff;color:var(--ac)}
+.gstep.key b{color:#fff;font-size:16.6px;font-weight:800}
+.gstep.key .gd{color:rgba(255,255,255,.94);font-size:13.1px}
+.paste{display:inline-block;background:#fff;color:var(--ac);border-radius:7px;padding:0 7px;font-weight:800}
+#payGo.btn{background:linear-gradient(101deg,#E24A68,#A8203A);box-shadow:0 10px 22px -14px rgba(168,32,58,.9);font-size:17px;letter-spacing:-.01em}
+#payGo.btn::after{content:'›';font-size:22px;line-height:1;margin-left:6px;transform:translateY(-1px)}
 .kbPrev{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
 .kbPrev summary{font-size:13.5px;color:var(--ink2)}
 .kbPrev summary::after{content:'▾';margin-left:6px;font-size:11px;color:var(--ink2)}
@@ -304,14 +318,25 @@ pre{overflow-x:auto;background:var(--sf2);border-radius:12px;padding:12px;font-s
       <p>신청서를 보내주시면 상담사가 명식을 직접 풀어 카톡으로 보내드려요. <b>지금은 오픈 특가</b>로 모든 리포트가 1,000원 할인 중이에요.</p>
     </div>
   </div>
-  <ul class="steps">
-    <li><b>1</b>원하는 리포트를 고르고</li>
-    <li><b>2</b>아래 버튼을 눌러 내 사주를 복사한 뒤</li>
-    <li><b>3</b>열린 카톡방에 붙여넣어 보내주세요</li>
-  </ul>
   <div id="opts"></div>
+  <div class="guide" id="guide">
+    <div class="gstep" id="gstep1">
+      <span class="gnum" aria-hidden="true">1</span>
+      <div class="gtx" id="g1live" role="status" aria-live="polite">
+        <b id="g1title">사주 정보를 복사해 둘게요</b>
+        <span class="gd" id="g1desc">아래 버튼을 누르면 질문과 명식이 함께 복사돼요.</span>
+        <button class="again" id="recopy" type="button">내용 다시 복사하기</button>
+      </div>
+    </div>
+    <div class="gstep key">
+      <span class="gnum" aria-hidden="true">2</span>
+      <div class="gtx">
+        <b>카톡 입력창을 꾹 눌러 <span class="paste">붙여넣기</span> 후 전송!</b>
+        <span class="gd">카톡 채팅방이 열리면 입력창을 길게 눌러 「붙여넣기」를 누른 뒤 보내주세요.</span>
+      </div>
+    </div>
+  </div>
   <a class="btn" id="payGo" href="https://open.kakao.com/o/sd79gvZi" target="_blank" rel="noopener noreferrer" style="margin-top:12px">내 사주 복사하고 카톡으로 신청하기</a>
-  <div class="ask" id="askState" role="status" hidden></div>
   <details class="kbPrev" id="prevWrap">
     <summary>복사될 신청 내용 미리보기</summary>
     <pre id="payPreview"></pre>
@@ -1078,37 +1103,89 @@ function updatePreview() {
   if (!state.res) return;
   $('payPreview').textContent = signupText();
 }
-function setAsk(kind) {
-  const el = $('askState');
-  if (!kind) { el.hidden = true; el.innerHTML = ''; el.className = 'ask'; return; }
-  el.hidden = false;
-  el.className = 'ask' + (kind === 'ok' ? ' done' : '');
-  el.innerHTML = kind === 'ok'
-    ? '<b>내 사주 정보가 복사됐어요!</b>열린 카톡방에 붙여넣기만 해주세요.'
-    : '<b>복사가 막혀 있어요</b>아래 「복사될 신청 내용」을 길게 눌러 복사한 뒤 카톡방에 붙여넣어 주세요.';
+let wentKakao = false, backToast = false, hiddenAt = 0;
+function setCopyState(kind) {
+  const box = $('gstep1'), t = $('g1title'), d = $('g1desc');
+  if (!box) return;
+  box.classList.toggle('done', kind === 'ok');
+  box.classList.toggle('fail', kind === 'fail');
+  if (kind === 'ok') {
+    t.textContent = '✅ 사주 정보 복사 완료!';
+    d.textContent = '질문과 명식이 함께 복사됐어요. 카톡방에서 붙여넣기만 하면 돼요.';
+  } else if (kind === 'fail') {
+    t.textContent = '자동 복사가 막혔어요';
+    d.textContent = '아래 「복사될 신청 내용」을 길게 눌러 복사한 뒤 카톡방에 붙여넣어 주세요.';
+  } else {
+    t.textContent = '사주 정보를 복사해 둘게요';
+    d.textContent = '아래 버튼을 누르면 질문과 명식이 함께 복사돼요.';
+  }
+}
+/* 모바일 인앱브라우저(인스타·스레드)에서 Clipboard API가 막íž도 동기 복사는 대부분 통한다.
+   클릭 제스처 안에서 execCommand 폴백을 먼저 쓰고, 안 되면 Clipboard API로 넘긴다. */
+function legacyCopy(t) {
+  let ta;
+  try {
+    ta = document.createElement('textarea');
+    ta.value = t;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;margin:0;opacity:0;font-size:12px;';
+    document.body.appendChild(ta);
+    const sel = document.getSelection ? document.getSelection() : null;
+    const prev = sel && sel.rangeCount ? sel.getRangeAt(0) : null;
+    ta.focus();
+    ta.select();
+    if (ta.setSelectionRange) { try { ta.setSelectionRange(0, t.length); } catch (e) {} }
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (!ok) {
+      try {
+        ta.readOnly = false;
+        ta.contentEditable = 'true';
+        const r = document.createRange();
+        r.selectNodeContents(ta);
+        if (sel) { sel.removeAllRanges(); sel.addRange(r); }
+        try { ta.setSelectionRange(0, t.length); } catch (e) {}
+        ok = document.execCommand('copy');
+      } catch (e) { ok = false; }
+    }
+    if (ta.parentNode) ta.parentNode.removeChild(ta);
+    if (prev && sel) { try { sel.removeAllRanges(); sel.addRange(prev); } catch (e) {} }
+    return !!ok;
+  } catch (e) {
+    if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+    return false;
+  }
 }
 function copyText(t) {
-  return new Promise(res => {
-    const fallback = () => {
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = t; ta.setAttribute('readonly', '');
-        ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;';
-        document.body.appendChild(ta);
-        ta.select(); ta.setSelectionRange(0, t.length);
-        const ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        res(!!ok);
-      } catch (e) { res(false); }
-    };
-    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(() => res(true), fallback);
-    else fallback();
+  if (!t) return Promise.resolve(false);
+  if (legacyCopy(t)) return Promise.resolve(true);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(t).then(() => true, () => false);
+    }
+  } catch (e) {}
+  return Promise.resolve(false);
+}
+function copySaju() {
+  const txt = signupText();
+  if (!txt) { toast('먼저 내 사주를 입력해 주세요'); return Promise.resolve(false); }
+  return Promise.resolve(copyText(txt)).then(ok => {
+    if (ok) {
+      setCopyState('ok');
+      toast('사주 정보가 복사됐어요! 카톡 입력창을 꾹 눌러 붙여넣어 주세요.');
+    } else {
+      setCopyState('fail');
+      $('prevWrap').open = true;
+      toast('복사가 막혔어요 · 미리보기에서 직접 복사해 주세요');
+    }
+    return ok;
   });
 }
 function openSignup() {
   updatePreview();
-  setAsk(null);
+  setCopyState(null);
   $('prevWrap').open = false;
+  wentKakao = false; backToast = false;
   sheet('paySheet', true);
 }
 
@@ -1145,15 +1222,20 @@ $('payClose').addEventListener('click', closeSheets);
 $('shareClose').addEventListener('click', closeSheets);
 $('shade').addEventListener('click', closeSheets);
 $('payGo').addEventListener('click', () => {
-  const txt = signupText();
-  if (!txt) { toast('먼저 내 사주를 입력해 주세요'); return; }
-  copyText(txt).then(ok => {
-    if (ok) { setAsk('ok'); toast('내 사주 정보가 복사됐어요! 열린 카톡방에 붙여넣기만 해주세요.'); }
-    else { setAsk('fail'); $('prevWrap').open = true; toast('복사가 막혀 있어요 · 미리보기에서 직접 복사해 주세요'); }
-  });
+  wentKakao = true; backToast = false;
+  copySaju();
+});
+$('recopy').addEventListener('click', copySaju);
+/* 카톡으로 나갔다 돌아오면 붙여넣기를 한 번 더 상기시킨다 */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+  if (!wentKakao || backToast || Date.now() - hiddenAt < 1200) return;
+  if (!$('paySheet').classList.contains('up')) return;
+  backToast = true;
+  toast('카톡 입력창을 꾹 눌러 붙여넣기 했나요? 안 됐으면 「내용 다시 복사하기」를 눌러 주세요.');
 });
 $('shareBtn').addEventListener('click', () => sheet('shareSheet', true));
-const copy = (txt, ok) => { try { navigator.clipboard.writeText(txt).then(() => toast(ok), () => toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')); } catch (err) { toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요'); } };
+const copy = (txt, ok) => { copyText(txt).then(yes => toast(yes ? ok : '복사가 막혀 있어요. 직접 선택해 복사해 주세요')); };
 $('copyBtn').addEventListener('click', () => copy('https://lineagek7-web.github.io/Saju/', '공유 링크를 복사했어요'));
 /* ───────── 날짜·시간 입력: 큰 셀렉트 · 시진 칩 · 8자리 빠른 입력 ─────────
    네이티브 date/time 피커를 쓰지 않고, 숨긴 #meDate #youDate #met #meTime #youTime 에
