@@ -35,9 +35,6 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 'Pretendard','Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 .serif{font-family:'Gowun Batang','Nanum Myeongjo',serif}
-.bar{max-width:440px;margin:0 auto;padding:12px 16px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
-.bar button{border:1px solid var(--line);background:var(--sf);border-radius:99px;padding:6px 14px;min-height:36px;cursor:pointer}
-.bar button[aria-pressed=true]{background:var(--ink);color:var(--sf);border-color:var(--ink)}
 .app{max-width:440px;margin:10px auto 32px;background:var(--sf);border-radius:28px;overflow:hidden;position:relative;min-height:760px;box-shadow:0 1px 0 var(--line)}
 @media(max-width:480px){.app{margin:8px 0 0;border-radius:22px 22px 0 0}}
 section{display:none;padding:0 20px 0}
@@ -52,7 +49,7 @@ h2{font-size:19px;line-height:1.35;margin:28px 0 12px;letter-spacing:-.01em}
 .hero{background:var(--acf);border-radius:24px;padding:22px 20px 18px;margin-top:4px}
 .fig svg{display:block;width:100%;height:auto}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--ac);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
-.btn:focus-visible,.card:focus-visible,.bar button:focus-visible,.seg button:focus-visible,.opt:focus-visible,.cats button:focus-visible{outline:3px solid var(--jok);outline-offset:2px}
+.btn:focus-visible,.card:focus-visible,.seg button:focus-visible,.opt:focus-visible,.cats button:focus-visible{outline:3px solid var(--jok);outline-offset:2px}
 .btn.line{background:var(--sf);color:var(--ink);border:1px solid var(--line)}
 .menu{display:grid;gap:10px}
 .card{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--sf);border-radius:20px;padding:16px 18px;cursor:pointer}
@@ -214,12 +211,6 @@ pre{overflow-x:auto;background:var(--sf2);border-radius:12px;padding:12px;font-s
 </style>
 </head>
 <body>
-<div class="bar" role="toolbar" aria-label="프로토타입 화면 이동">
-  <span>미리보기</span>
-  <button id="go-main" aria-pressed="true">메인</button>
-  <button id="go-input" aria-pressed="false">입력</button>
-  <button id="go-result" aria-pressed="false">결과</button>
-</div>
 <div class="app" id="app">
 <section id="s-main" class="on">
   <div class="top"><div class="logo"><b>緣</b>연</div><button class="ghost" type="button">내 리포트</button></div>
@@ -243,7 +234,7 @@ pre{overflow-x:auto;background:var(--sf2);border-radius:12px;padding:12px;font-s
     <p style="margin:6px 0 10px">새해 운은 1월 1일이 아니라 <b>2월 4일 오전 10시 46분 입춘</b>부터 바뀌어요. 총운·결혼운·직장운·월별운을 한 번에.</p>
     <button class="btn line" data-menu="12" type="button">오픈 특가 6,900원 · 12월 31일까지</button>
   </div>
-  <div class="foot">결과는 명리학 기반 콘텐츠로 재미와 참고용이에요. 의료·법률·투자 판단의 근거가 아니에요.<br>상호 연랩 · 사업자등록번호 000-00-00000 · 통신판매업 제2026-경기고양-0000호 (예시 정보)</div>
+  <div class="foot">사주 연(緣) 상담소 · 1:1 맞춤 사주·궁합 리포트<br>보내주신 정보는 상담 목적으로만 사용하며, 결과는 참고용 콘텐츠입니다.</div>
 </section>
 
 <section id="s-input">
@@ -1023,7 +1014,7 @@ function renderCats() {
   $('catBar').innerHTML = CATS.map((c, i) => `<button type="button" role="tab" data-cat="${c.id}" aria-pressed="${c.id === state.cat}">${c.img ? `<img src="${c.img}" alt="" loading="lazy" style="object-position:${posOf(c.id)}">` : ''}${c.label}</button>`).join('');
 }
 function show(id) {
-  ['main','input','result'].forEach(k => { $('s-' + k).classList.toggle('on', k === id); $('go-' + k).setAttribute('aria-pressed', k === id); });
+  ['main','input','result'].forEach(k => $('s-' + k).classList.toggle('on', k === id));
   $('app').scrollIntoView({block:'start'});
 }
 function openInput(i) {
@@ -1147,9 +1138,6 @@ $('calc').addEventListener('click', () => {
   const iv = setInterval(() => { k++; $('loadTx').textContent = tx[k % 3]; }, 900);
   setTimeout(() => { clearInterval(iv); L.classList.remove('on'); show('result'); $('rFig').innerHTML = $('rFig').innerHTML; $('app').scrollIntoView({block:'start'}); }, 2200);
 });
-$('go-main').addEventListener('click', () => show('main'));
-$('go-input').addEventListener('click', () => openInput(state.menu));
-$('go-result').addEventListener('click', () => { if (!state.res) compute(); show('result'); });
 $('back1').addEventListener('click', () => show('main'));
 $('back2').addEventListener('click', () => show('input'));
 $('payOpen').addEventListener('click', () => { if (!state.paid) openSignup(); });
