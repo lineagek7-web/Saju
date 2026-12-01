@@ -152,6 +152,8 @@ a.btn{text-decoration:none}
 .ask.done b{color:var(--ac)}
 .kbPrev{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
 .kbPrev summary{font-size:13.5px;color:var(--ink2)}
+.kbPrev summary::after{content:'▾';margin-left:6px;font-size:11px;color:var(--ink2)}
+.kbPrev[open] summary::after{content:'▴'}
 .kbPrev pre{white-space:pre-wrap;font:12.8px/1.65 'Noto Sans KR',system-ui,sans-serif;max-height:212px;overflow:auto;margin:6px 0 0}
 .direct{display:block;min-height:46px;line-height:46px;text-align:center;font-size:13.5px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
 .kakao{background:light-dark(#B2C7D9,#22303C);border-radius:18px;padding:16px;margin:8px 0 12px}
@@ -292,7 +294,7 @@ pre{overflow-x:auto;background:var(--sf2);border-radius:12px;padding:12px;font-s
   <div class="panel"><h3>오행 밸런스</h3><div id="rEl"></div></div>
   <h2>전체 리포트 <span style="color:var(--ink2);font-weight:400;font-size:14px">카드 5장 더</span></h2>
   <div id="rLocked"></div>
-  <p class="note">잠긴 카드는 신청하실 때 상담사가 직접 풀어 보내드러요.</p>
+  <p class="note">잠긴 카드는 신청하실 때 상담사가 직접 풀어 보내드려요.</p>
   <details class="panel"><summary>사주 명식 보기</summary><div id="rMs"></div></details>
   <div class="share"><button class="btn line" id="shareBtn" type="button">카톡으로 보내기</button><button class="btn line" id="copyBtn" type="button">링크 복사</button></div>
   <p class="foot">결과는 명리학 기반 콘텐츠로 재미와 참고용이에요. 의료·법률·투자 판단의 근거가 아니에요.</p>
@@ -324,7 +326,7 @@ pre{overflow-x:auto;background:var(--sf2);border-radius:12px;padding:12px;font-s
     <pre id="payPreview"></pre>
   </details>
   <p class="note" style="margin-top:10px">결제와 상담 진행은 카톡방에서 안내드려요. 보내주신 정보는 상담 목적으로만 쓰고 보관하지 않아요.</p>
-  <a class="direct" href="https://open.kakao.com/o/sd79gvZi" target="_blank" rel="noopener noreferrer">카톡방이 안 열리면 여기를 누르세요</a>
+  <a class="direct" href="https://open.kakao.com/o/sd79gvZi">카톡방이 안 열리면 여기를 누르세요</a>
   <button class="ghost" id="payClose" type="button" style="width:100%">닫기</button>
 </div>
 <div class="sheet" id="shareSheet" role="dialog" aria-modal="true" aria-labelledby="shH">
@@ -1055,7 +1057,7 @@ function chartLines(c) {
   return [
     `사주 명식: ${P.map(k => c.r[k + 'String'] + U[k]).join(' ')} (${P.map(k => c.r[k + 'Hanja']).join(' ')})`,
     `오행: ${EL.map(e => `${e} ${c.cnt[e]}`).join(' · ')}${miss.length ? ` — ${miss.join('·')} 없음` : ' — 다섯 기운 고름'}`,
-    `일간: ${c.ds}${EL_H[c.de]} — ${DESC[c.ds]}`
+    `일간: ${c.ds}${c.de}(${STEM_H[STEM.indexOf(c.ds)]}${EL_H[c.de]}) — ${DESC[c.ds]}`
   ];
 }
 function personBlock(label, c, g, cal, dateStr, timeStr, noTime) {
@@ -1158,7 +1160,7 @@ $('payGo').addEventListener('click', () => {
   const txt = signupText();
   if (!txt) { toast('먼저 내 사주를 입력해 주세요'); return; }
   copyText(txt).then(ok => {
-    if (ok) { setAsk('ok'); toast('내 사주 정보가 복사됐어요! 열린 카방에 붙여넣기만 해주세요.'); }
+    if (ok) { setAsk('ok'); toast('내 사주 정보가 복사됐어요! 열린 카톡방에 붙여넣기만 해주세요.'); }
     else { setAsk('fail'); $('prevWrap').open = true; toast('복사가 막혀 있어요 · 미리보기에서 직접 복사해 주세요'); }
   });
 });
