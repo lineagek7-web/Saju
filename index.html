@@ -74,6 +74,27 @@ label.f input,label.f select{display:block;width:100%;margin-top:6px;min-height:
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--sf)}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink2);min-height:44px}
 .chk input{width:20px;height:20px;accent-color:var(--ac)}
+/* ── 날짜·시간: 폰에서 한 번에 고르는 큰 셀렉트 + 시진 칩 ── */
+.fld{display:block;font-size:14px;color:var(--ink2);margin:10px 0 12px}
+.fld .lb{display:block;margin-bottom:2px}
+.dt{display:grid;grid-template-columns:1.35fr .9fr .9fr;gap:8px;margin-top:6px}
+.tm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.dt select,.tm select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--sf);color:var(--ink);padding:0 6px;font-size:16px;font-weight:500;text-align:center;text-align-last:center;cursor:pointer}
+.dt select:focus-visible,.tm select:focus-visible,.qin:focus-visible,.tchips button:focus-visible,.ntc:focus-within{outline:3px solid var(--jok);outline-offset:2px}
+.qin{display:block;width:100%;min-height:46px;margin-top:8px;border:1px solid var(--line);border-radius:12px;background:var(--sf2);padding:0 12px;font-size:16px;letter-spacing:.06em;color:var(--ink);font-variant-numeric:tabular-nums}
+.qin::placeholder{font-size:13px;letter-spacing:0;color:var(--ink2)}
+.thd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ntc{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 2px;border-radius:10px;font-size:13.5px;color:var(--ink2);cursor:pointer}
+.ntc input{width:18px;height:18px;accent-color:var(--ac)}
+.ntc input:checked+span{color:var(--ac);font-weight:700}
+.tchips{display:flex;gap:6px;overflow-x:auto;margin-top:6px;padding:2px 0 4px;scrollbar-width:none}
+.tchips::-webkit-scrollbar{display:none}
+.tchips button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:56px;min-height:46px;padding:4px 10px;border:1px solid var(--line);border-radius:12px;background:var(--sf);color:var(--ink);font-size:15px;font-weight:700;line-height:1.1;cursor:pointer}
+.tchips button small{font-size:10.5px;font-weight:400;color:var(--ink2);letter-spacing:.02em}
+.tchips button[aria-pressed=true]{border-color:var(--ac);background:var(--acf);color:var(--ac)}
+.tchips button[aria-pressed=true] small{color:var(--ac);opacity:.85}
+.fld.off .tm select,.fld.off .tchips button{opacity:.42}
+.fld.off .tchips button{cursor:default}
 .note{font-size:13px;color:var(--ink2);margin:4px 0 0}
 .dock{position:sticky;bottom:0;margin:0 -20px;padding:14px 20px 18px;background:linear-gradient(transparent,var(--sf) 30%);z-index:3}
 .score{text-align:center;padding:18px 16px 16px;background:var(--acf);border-radius:24px}
@@ -217,19 +238,19 @@ pre{overflow-x:auto;background:var(--sf2);border-radius:12px;padding:12px;font-s
     <fieldset id="fsMe"><legend>나</legend>
       <div class="row"><label class="f">이름(닉네임)<input id="meName" maxlength="8" value="지우"></label>
       <label class="f">성별<div class="seg" data-k="meG"><button type="button" aria-pressed="true" data-v="female">여</button><button type="button" aria-pressed="false" data-v="male">남</button></div></label></div>
-      <label class="f">생년월일<div class="seg" data-k="meCal"><button type="button" aria-pressed="true" data-v="solar">양력</button><button type="button" aria-pressed="false" data-v="lunar">음력</button><button type="button" aria-pressed="false" data-v="leap">음력 윤달</button></div><input id="meDate" type="date" value="1997-03-14" min="1930-01-01" max="2012-12-31"></label>
-      <div class="row"><label class="f">태어난 시간<input id="meTime" type="time" value="08:20"></label><label class="chk" style="margin-top:22px"><input type="checkbox" id="meNoTime"> 시간을 몰라요</label></div>
+      <div class="fld"><span class="lb">생년월일</span><div class="seg" data-k="meCal"><button type="button" aria-pressed="true" data-v="solar">양력</button><button type="button" aria-pressed="false" data-v="lunar">음력</button><button type="button" aria-pressed="false" data-v="leap">음력 윤달</button></div><div class="dt"><select class="y" aria-label="태어난 해"></select><select class="m" aria-label="태어난 달"></select><select class="d" aria-label="태어난 날"></select></div><input class="qin" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="8자리로 빠르게 — 19970314" aria-label="생년월일 8자리 숫자 입력"><input type="hidden" id="meDate" value="1997-03-14"></div>
+      <div class="fld"><div class="thd"><span class="lb">태어난 시간</span><label class="ntc"><input type="checkbox" id="meNoTime"><span>시간 모름</span></label></div><div class="tchips" role="group" aria-label="시진 빠른 선택"></div><div class="tm"><select class="hh" aria-label="태어난 시"></select><select class="mi" aria-label="태어난 분"></select></div><input type="hidden" id="meTime" value="08:20"></div>
     </fieldset>
     <fieldset id="fsYou"><legend>상대</legend>
       <label class="chk"><input type="checkbox" id="later"> 상대 정보는 나중에 카톡 링크로 받을게요</label>
       <div id="youFields">
       <div class="row"><label class="f">이름(닉네임)<input id="youName" maxlength="8" value="민준"></label>
       <label class="f">성별<div class="seg" data-k="youG"><button type="button" aria-pressed="false" data-v="female">여</button><button type="button" aria-pressed="true" data-v="male">남</button></div></label></div>
-      <label class="f">생년월일<div class="seg" data-k="youCal"><button type="button" aria-pressed="true" data-v="solar">양력</button><button type="button" aria-pressed="false" data-v="lunar">음력</button><button type="button" aria-pressed="false" data-v="leap">음력 윤달</button></div><input id="youDate" type="date" value="1996-11-02" min="1930-01-01" max="2012-12-31"></label>
-      <div class="row"><label class="f">태어난 시간<input id="youTime" type="time" value="22:10"></label><label class="chk" style="margin-top:22px"><input type="checkbox" id="youNoTime"> 시간을 몰라요</label></div>
+      <div class="fld"><span class="lb">생년월일</span><div class="seg" data-k="youCal"><button type="button" aria-pressed="true" data-v="solar">양력</button><button type="button" aria-pressed="false" data-v="lunar">음력</button><button type="button" aria-pressed="false" data-v="leap">음력 윤달</button></div><div class="dt"><select class="y" aria-label="상대가 태어난 해"></select><select class="m" aria-label="상대가 태어난 달"></select><select class="d" aria-label="상대가 태어난 날"></select></div><input class="qin" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="8자리로 빠르게 — 19961102" aria-label="상대 생년월일 8자리 숫자 입력"><input type="hidden" id="youDate" value="1996-11-02"></div>
+      <div class="fld"><div class="thd"><span class="lb">태어난 시간</span><label class="ntc"><input type="checkbox" id="youNoTime"><span>시간 모름</span></label></div><div class="tchips" role="group" aria-label="상대 시진 빠른 선택"></div><div class="tm"><select class="hh" aria-label="상대가 태어난 시"></select><select class="mi" aria-label="상대가 태어난 분"></select></div><input type="hidden" id="youTime" value="22:10"></div>
       </div>
     </fieldset>
-    <label class="f" id="metWrap">처음 만난 날 (선택)<input id="met" type="date" value="2026-11-01"></label>
+    <div class="fld" id="metWrap"><span class="lb">처음 만난 날 (선택)</span><div class="dt"><select class="y" aria-label="만난 해"></select><select class="m" aria-label="만난 달"></select><select class="d" aria-label="만난 날"></select></div><input class="qin" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="8자리로 빠르게 — 20261101" aria-label="처음 만난 날 8자리 숫자 입력"><input type="hidden" id="met" value="2026-11-01"></div>
     <p class="note">입력한 생년월일은 결과 계산에만 쓰고, 비회원 결과는 90일 뒤 지워요. 상대 정보는 상대가 직접 입력한 경우에만 저장해요.</p>
   </form>
   <div class="dock"><button class="btn" id="calc" type="button">무료로 결과 보기</button></div>
@@ -1000,7 +1021,8 @@ document.addEventListener('click', e => {
   else if (t.dataset.menu) openInput(Number(t.dataset.menu));
   else if (t.dataset.plan) { state.plan = Number(t.dataset.plan); state.planChosen = true; renderOpts(); }
   else if (t.dataset.unlock) sheet('paySheet', true);
-  else { const p = t.parentElement; [...p.children].forEach(b => b.setAttribute('aria-pressed', b === t)); if (p.dataset.k) state[p.dataset.k] = t.dataset.v; }
+  else { const p = t.parentElement; [...p.children].forEach(b => b.setAttribute('aria-pressed', b === t)); if (p.dataset.k) state[p.dataset.k] = t.dataset.v;
+    if (p.dataset.k === 'meCal') refreshDays('meDate'); else if (p.dataset.k === 'youCal') refreshDays('youDate'); }
 });
 $('later').addEventListener('change', e => { $('youFields').style.display = e.target.checked ? 'none' : ''; });
 $('meNoTime').addEventListener('change', e => { $('meTime').disabled = e.target.checked; });
@@ -1027,6 +1049,98 @@ $('shareBtn').addEventListener('click', () => sheet('shareSheet', true));
 const copy = (txt, ok) => { try { navigator.clipboard.writeText(txt).then(() => toast(ok), () => toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요')); } catch (err) { toast('복사가 막혀 있어요. 직접 선택해 복사해 주세요'); } };
 $('copyBtn').addEventListener('click', () => copy('https://lineagek7-web.github.io/Saju/', '공유 링크를 복사했어요'));
 $('codeCopy').addEventListener('click', () => copy($('kCode').textContent, '코드를 복사했어요'));
+/* ───────── 날짜·시간 입력: 큰 셀렉트 · 시진 칩 · 8자리 빠른 입력 ─────────
+   네이티브 date/time 피커를 쓰지 않고, 숨긴 #meDate #youDate #met #meTime #youTime 에
+   「YYYY-MM-DD」「HH:MM」 문자열을 그대로 채워 넣어 기존 계산 로직을 그대로 쓴다. */
+const BR12 = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+const DCFG = {meDate:{min:1930,max:2012}, youDate:{min:1930,max:2012}, met:{min:1940,max:2026}};
+const p2 = n => String(n).padStart(2, '0');
+const daysInMonth = (y, m) => new Date(y, m, 0).getDate();
+const boxOf = id => $(id).closest('.fld');
+const isLunar = id => id !== 'met' && (id === 'meDate' ? state.meCal : state.youCal) !== 'solar';
+
+function fillSel(sel, items, val) {
+  sel.innerHTML = items.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('');
+  sel.value = String(val);
+  if (!sel.value) sel.selectedIndex = 0;
+}
+function writeDate(id) {
+  const b = boxOf(id), y = b.querySelector('.y').value, m = b.querySelector('.m').value, d = b.querySelector('.d').value;
+  if (y && m && d) $(id).value = `${y}-${p2(+m)}-${p2(+d)}`;
+}
+function refreshDays(id, want) {
+  const b = boxOf(id), y = +b.querySelector('.y').value || 2000, m = +b.querySelector('.m').value || 1;
+  const dS = b.querySelector('.d'), max = isLunar(id) ? 30 : daysInMonth(y, m);
+  const pick = Math.min(want || +dS.value || 1, max);
+  fillSel(dS, Array.from({length: max}, (_, i) => [i + 1, `${i + 1}일`]), pick);
+  writeDate(id);
+}
+function initDate(id) {
+  const b = boxOf(id), cfg = DCFG[id] || {min: 1930, max: 2026};
+  const [y, m, d] = ($(id).value || '1990-01-01').split('-').map(Number);
+  const ys = []; for (let a = cfg.max; a >= cfg.min; a--) ys.push([a, `${a}년`]);
+  fillSel(b.querySelector('.y'), ys, clamp(y, cfg.min, cfg.max));
+  fillSel(b.querySelector('.m'), Array.from({length: 12}, (_, i) => [i + 1, `${i + 1}월`]), m);
+  refreshDays(id, d);
+  b.querySelectorAll('.y,.m').forEach(s => s.addEventListener('change', () => refreshDays(id)));
+  const q = b.querySelector('.qin');
+  q.addEventListener('keydown', e => { if (e.key === 'Enter') e.preventDefault(); });
+  q.addEventListener('input', () => {
+    const v = q.value.replace(/\D/g, '').slice(0, 8);
+    if (v !== q.value) q.value = v;
+    if (v.length < 8) return;
+    const yy = +v.slice(0, 4), mm = +v.slice(4, 6), dd = +v.slice(6, 8);
+    const ok = yy >= cfg.min && yy <= cfg.max && mm >= 1 && mm <= 12 && dd >= 1 && dd <= (isLunar(id) ? 30 : daysInMonth(yy, mm));
+    if (!ok) { toast('생년월일 8자리를 확인해 주세요'); return; }
+    b.querySelector('.y').value = String(yy); b.querySelector('.m').value = String(mm);
+    refreshDays(id, dd); q.value = ''; q.blur();
+  });
+}
+function timeChipsHTML() {
+  let out = '';
+  for (let bi = 0; bi < 12; bi++) {
+    const h = bi === 0 ? 0 : bi * 2;
+    out += `<button type="button" data-h="${h}" data-bi="${bi}"><b>${BR12[bi]}</b><small>${p2((bi * 2 + 23) % 24)}–${p2((bi * 2 + 1) % 24)}</small></button>`;
+  }
+  return out;
+}
+function syncTimeUI(id) {
+  const b = boxOf(id), [h0, m0] = ($(id).value || '12:00').split(':').map(Number);
+  const h = clamp(h0 || 0, 0, 23), m = clamp(m0 || 0, 0, 59);
+  b.querySelector('.hh').value = p2(h);
+  b.querySelector('.mi').value = p2(m);
+  const bi = Math.floor((h + 1) / 2) % 12;
+  b.querySelectorAll('.tchips button').forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.bi === bi)));
+}
+function initTime(id) {
+  const b = boxOf(id), hhS = b.querySelector('.hh'), miS = b.querySelector('.mi');
+  b.querySelector('.tchips').innerHTML = timeChipsHTML();
+  const hs = []; for (let h = 0; h < 24; h++) hs.push([p2(h), `${p2(h)}시 · ${BR12[Math.floor((h + 1) / 2) % 12]}시`]);
+  fillSel(hhS, hs, p2(12));
+  const [ch, cm] = ($(id).value || '12:00').split(':').map(Number);
+  const mins = []; for (let x = 0; x < 60; x += 10) mins.push(x);
+  if (!mins.includes(cm)) { mins.push(cm); mins.sort((a, b) => a - b); }
+  fillSel(miS, mins.map(x => [p2(x), `${p2(x)}분`]), p2(cm));
+  syncTimeUI(id);
+  const write = () => { $(id).value = `${hhS.value}:${miS.value}`; syncTimeUI(id); };
+  hhS.addEventListener('change', write);
+  miS.addEventListener('change', write);
+  b.querySelectorAll('.tchips button').forEach(c => c.addEventListener('click', () => {
+    const h = +c.dataset.h, cur = $(id).value.split(':').map(Number);
+    hhS.value = p2(h); miS.value = p2(cur[0] === h ? cur[1] : 0); write();
+  }));
+  const nt = b.querySelector('input[type=checkbox]');
+  const apply = () => {
+    const off = nt.checked;
+    b.classList.toggle('off', off);
+    hhS.disabled = off; miS.disabled = off;
+    b.querySelectorAll('.tchips button').forEach(c => { c.disabled = off; });
+  };
+  nt.addEventListener('change', apply); apply();
+}
+['meDate', 'youDate', 'met'].forEach(initDate);
+['meTime', 'youTime'].forEach(initTime);
+
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
 compute();
 }
