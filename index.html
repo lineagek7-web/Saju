@@ -148,7 +148,7 @@ pre{overflow-x:auto;background:var(--sf2);border-radius:12px;padding:12px;font-s
 .grp{display:flex;align-items:center;gap:10px;margin:20px 0 10px;font-weight:700;font-size:15px}
 .grp img{width:38px;height:38px;border-radius:12px;object-fit:cover;object-position:50% 18%;box-shadow:0 4px 12px -6px rgba(0,0,0,.6)}
 .grp small{font-weight:400;color:var(--ink2);font-size:12.5px}
-.ribbon{position:relative;border-radius:18px;overflow:hidden;margin:6px 0 14px;height:104px;background:#1A1116}
+.ribbon{position:relative;border-radius:18px;overflow:hidden;margin:6px 0 14px;height:116px;background:#1A1116}
 .ribbon img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
 .ribbon .ov{position:absolute;inset:0;background:linear-gradient(95deg,rgba(24,9,15,.9) 6%,rgba(24,9,15,.55) 48%,rgba(24,9,15,.08) 100%)}
 .ribbon .lb{position:absolute;left:14px;bottom:12px;color:#EFD2D8;font-size:12px;letter-spacing:.02em}
@@ -309,6 +309,8 @@ const CATS = [
   {id:'money',label:'재물·신년운',  img:'assets/shaman_fortune.jpg'}
 ];
 const CUE = {love:'부채로 펼쳐 보는 인연', marry:'배우자 자리와 혼인궁', job:'직장운과 사회 활동', money:'엽전·두루마리로 보는 재물운'};
+const IMGPOS = {love:'50% 26%', marry:'50% 40%', job:'50% 22%', money:'50% 28%'};
+const posOf = id => IMGPOS[id] || '50% 20%';
 
 const STEM = '갑을병정무기경신임계', STEM_H = '甲乙丙丁戊己庚辛壬癸', BR = '자축인묘진사오미신유술해', BR_H = '子丑寅卯辰巳午未申酉戌亥';
 const EL = ['목','화','토','금','수'], EL_H = {목:'木',화:'火',토:'土',금:'金',수:'水'}, EL_C = {목:'--w',화:'--f',토:'--e',금:'--m',수:'--s'};
@@ -953,12 +955,12 @@ function renderMenus(cat) {
   $('menuList').innerHTML = groups.map(g => {
     const items = MENUS.map((m, i) => ({m, i})).filter(o => o.m.cat === g.id);
     if (!items.length) return '';
-    const head = cat === 'all' ? `<div class="grp"><img src="${g.img}" alt="" loading="lazy"><span>${g.label}<small> · ${items.length}개</small></span></div>` : '';
+    const head = cat === 'all' ? `<div class="grp"><img src="${g.img}" alt="" loading="lazy" style="object-position:${posOf(g.id)}"><span>${g.label}<small> · ${items.length}개</small></span></div>` : '';
     return head + items.map(({m, i}) => `<button type="button" class="card" data-menu="${i}"><span class="tag">${esc(m.tag)}</span><strong>${esc(m.q)}</strong><small>무료 맛보기 · ${priceLine(m)}</small></button>`).join('');
   }).join('');
 }
 function renderCats() {
-  $('catBar').innerHTML = CATS.map((c, i) => `<button type="button" role="tab" data-cat="${c.id}" aria-pressed="${c.id === state.cat}">${c.img ? `<img src="${c.img}" alt="" loading="lazy">` : ''}${c.label}</button>`).join('');
+  $('catBar').innerHTML = CATS.map((c, i) => `<button type="button" role="tab" data-cat="${c.id}" aria-pressed="${c.id === state.cat}">${c.img ? `<img src="${c.img}" alt="" loading="lazy" style="object-position:${posOf(c.id)}">` : ''}${c.label}</button>`).join('');
 }
 function show(id) {
   ['main','input','result'].forEach(k => { $('s-' + k).classList.toggle('on', k === id); $('go-' + k).setAttribute('aria-pressed', k === id); });
@@ -969,6 +971,7 @@ function openInput(i) {
   $('inTag').textContent = M.tag;
   $('inTitle').textContent = M.q;
   $('inRibbonImg').src = c.img;
+  $('inRibbonImg').style.objectPosition = posOf(M.cat);
   $('inRibbonImg').alt = `${M.tag} 상담 장면`;
   $('inRibbonCat').textContent = c.label;
   $('inRibbonCue').textContent = CUE[M.cat] || '';
